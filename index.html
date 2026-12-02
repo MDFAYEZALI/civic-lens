@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civic Lens | Election Explorer</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast"><a href="./" class="brand"><span aria-hidden="true">◉</span> Civic Lens</a><nav aria-label="Main navigation"><a href="#compare">Compare</a><a href="#assistant">Ask</a><a href="#saved">Saved <span id="saved-count">0</span></a></nav></header>
+<main id="main" class="wrap">
+<section class="hero">
+<div class="intro"><p class="eyebrow">Fictional election explorer</p><h1>Every pledge.<br><em>On the record.</em></h1><p class="lead">Compare candidates issue by issue. Follow campaign promises through to the progress recorded for each one.</p><a class="primary" href="#compare">Explore the pledges <span aria-hidden="true">↓</span></a></div>
+<div class="portraits" id="portraits" aria-label="Fictional candidates"></div>
+</section>
+<noscript>Turn on JavaScript to use the explorer.</noscript>
+<section id="compare">
+<div class="section-head"><div><p class="eyebrow">The comparison</p><h2>Pledge tracker</h2></div><p id="results" role="status"></p></div>
+<div class="filters">
+<label>Policy issue<select id="topics"><option value="">All issues</option></select></label>
+<label>Evidence status<select id="updates"><option value="">All pledges</option><option value="updated">Update recorded</option><option value="missing">No update recorded</option></select></label>
+<button id="reset" type="button">Reset filters</button>
+</div>
+<div id="matrix" class="matrix"></div>
+</section>
+<section id="assistant" class="assistant">
+<div><p class="eyebrow">Evidence assistant</p><h2>Ask the records.</h2><p>Search the fictional dataset in plain English. Each answer links to its pledge.</p></div>
+<div><form id="question-form"><label for="question">Your question</label><div class="input-row"><input id="question" maxlength="180" required placeholder="What has Sarah done about broadband?"><button class="primary" type="submit">Ask ↗</button></div></form>
+<div class="examples"><button type="button">Compare candidates</button><button type="button">Show recorded progress</button><button type="button">Which pledges have no update?</button></div>
+<p id="status" role="status"></p><div id="answer"></div></div>
+</section>
+<section id="saved"><div class="section-head"><div><p class="eyebrow">Your reading list</p><h2 tabindex="-1">Saved pledges</h2></div><button id="download" type="button" disabled>Download CSV ↓</button></div><p id="save-status" role="status"></p><div id="reading-list"></div></section>
+</main>
+<footer class="wrap"><strong>Civic Lens</strong><details><summary>About this dataset</summary><p>All candidate profiles, pledges and updates are fictional. The assistant uses rules to find matching records. Progress is quantified only when both the pledge and update use comparable units. Saved pledges stay in this browser when local storage is available.</p><a href="data.js">Inspect the source data</a></details></footer>
+</body>
+</html>
